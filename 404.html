@@ -1,4 +1,57 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><title>ページが見つかりません</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<style>:root{color-scheme:light dark}body{margin:0;padding:15vh max(5vw,20px);background:light-dark(#fff,#121212);color:light-dark(#0c0c0c,#f4f4f2);font:16px/1.8 "Hiragino Sans","Noto Sans JP",sans-serif}h1{font-size:30px;line-height:1.4}a{color:inherit}</style></head>
-<body><h1>ページが見つかりません</h1><p>アドレスが変わったか、入力に誤りがあるようです。</p><p><a href="/">REBOOT Partnersのトップへ</a></p></body></html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ページが見つかりません</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap">
+<style>
+  :root { color-scheme: light; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #fafbfc;
+    color: #13283b;
+    font: 400 1.0625rem/1.9 "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+    line-break: strict;
+    overflow-wrap: anywhere;
+  }
+  main {
+    width: min(100% - clamp(2.5rem, 11vw, 11rem), 46rem);
+    margin: clamp(3rem, 12vh, 8rem) auto;
+    padding: clamp(1.5rem, 6vw, 4rem);
+    background: #eaf0f5;
+    border-block-start: 3px solid #264d6b;
+  }
+  h1 {
+    margin: 0 0 0.65rem;
+    font-size: clamp(1.65rem, 1.25rem + 1.6vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.42;
+    word-break: auto-phrase;
+  }
+  p { margin: 0; text-wrap: pretty; }
+  @media (min-width: 960px) { body { font-size: 1.125rem; } }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 0.85rem;
+    color: #264d6b;
+    text-underline-offset: 0.28em;
+  }
+  a:focus-visible { outline: 2px solid #264d6b; outline-offset: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ページが見つかりません</h1>
+  <p>アドレスが変わったか、入力に誤りがあるようです。</p>
+  <p><a href="/">REBOOT Partnersのトップへ</a></p>
+</main>
+</body>
+</html>
