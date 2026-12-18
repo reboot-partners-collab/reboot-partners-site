@@ -138,7 +138,10 @@ section { padding-block: clamp(4.5rem, 9vw, 8.5rem); }
   border-block-end: 1px solid var(--line);
 }
 .site-header .in { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; flex-wrap: wrap; padding-block: 0.7rem; }
-.wordmark { display: inline-flex; align-items: center; min-block-size: 44px; font: 600 1.25rem/1 var(--latin); letter-spacing: 0.02em; text-decoration: none; }
+.wordmark { display: inline-flex; align-items: center; min-block-size: 44px; font: 600 1.15rem/1 var(--latin); letter-spacing: 0.08em; text-decoration: none; white-space: nowrap; }
+.wordmark .wm-o { inline-size: 0.74em; block-size: 0.74em; margin-inline: 0.04em 0.12em; flex: none; }
+.wordmark .wm-gap { inline-size: 0.4em; }
+@media (max-width: 480px) { .wordmark { font-size: 0.98rem; letter-spacing: 0.05em; } }
 .site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.8rem; }
 .site-nav a { display: inline-flex; align-items: center; min-block-size: 44px; font-size: 0.9375rem; text-decoration: none; }
 .site-nav a:hover { text-decoration: underline; }
@@ -354,7 +357,7 @@ details[open] summary::after { transform: none; }
 </style>
 </head>
 <body>
-<header class="site-header"><div class="in"><a class="wordmark" href="#top">REBOOT Partners</a><nav class="site-nav" aria-label="ページ内"><a href="#work">支援の内容</a><a href="#founder">代表</a><a href="#company">会社概要</a></nav><a class="pill" href="#contact">連絡先</a></div></header>
+<header class="site-header"><div class="in"><a class="wordmark" href="#top" aria-label="REBOOT Partners"><span aria-hidden="true">REBO</span><svg class="wm-o" viewBox="0 0 40 40" aria-hidden="true"><path d="M11.5 9.5a15 15 0 1 0 17 0" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round"/><path d="M20 3v16" stroke="#f2c230" stroke-width="5.2" stroke-linecap="round"/></svg><span aria-hidden="true">T</span><span class="wm-gap" aria-hidden="true"></span><span aria-hidden="true">PARTNERS</span></a><nav class="site-nav" aria-label="ページ内"><a href="#work">支援の内容</a><a href="#founder">代表</a><a href="#company">会社概要</a></nav><a class="pill" href="#contact">連絡先</a></div></header>
 <main id="top" tabindex="-1">
 <div class="hero"><div class="in">
 <span class="label">Sell-side M&amp;A Advisory</span>
