@@ -79,202 +79,209 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&display=swap">
 <style>
 :root {
   color-scheme: light;
-  --paper: #fafbfc;
-  --ink: #13283b;
-  --muted: #3e5265;
-  --accent: #264d6b;
-  --wash: #eaf0f5;
-  --line: #bfccd7;
-  --deep-navy: #10263a;
-  --straw: #e8ddc8;
+  --paper: #f9f7f2;
+  --ink: #0d2350;
+  --muted: #4c566b;
+  --line: #dcdcd6;
+  --soft: #efeae0;
+  --night: #0d2350;
+  --red: #b3122e;
+  --yellow: #f2c230;
   --latin: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --radius: 28px;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-block-start: 1.5rem; }
+html { scroll-behavior: smooth; scroll-padding-block-start: 5rem; }
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 1.0625rem/1.9 "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  font: 400 1.0625rem/1.95 "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  letter-spacing: 0.02em;
   line-break: strict;
   overflow-wrap: anywhere;
 }
 h1, h2, h3, h4, p, ol, ul, dl, dd { margin: 0; }
-h1, h2, h3, .lead, .steps p, .promise-list li { word-break: auto-phrase; }
+h1, h2, h3, .lead, .step p, .promise-list li { word-break: auto-phrase; }
 p, .promise-list li { text-wrap: pretty; }
-h1, h2, h3, h4, strong, b, dt, summary { font-weight: 600; }
-h1, h2, h3, h4 { line-height: 1.42; }
-h2 { font-size: clamp(1.65rem, 1.1rem + 1.5vw, 2.35rem); letter-spacing: 0.025em; }
-a { color: var(--accent); text-underline-offset: 0.28em; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+h1, h2, h3, h4 { line-height: 1.45; font-weight: 500; }
+strong, b, dt, summary { font-weight: 500; }
+h2 { font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.3rem); letter-spacing: 0.04em; }
+a { color: inherit; text-underline-offset: 0.3em; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 #top:focus-visible { outline-offset: -2px; }
-.in { width: min(100% - clamp(2.5rem, 11vw, 11rem), 74rem); margin-inline: auto; }
-section { padding-block: clamp(3.75rem, 8.2vw, 7.75rem); }
-.lead { margin-block-start: 1.35rem; color: var(--muted); max-inline-size: 33em; }
+.in { width: min(100% - clamp(2.5rem, 9vw, 9rem), 74rem); margin-inline: auto; }
+section { padding-block: clamp(4.5rem, 9vw, 8.5rem); }
+.lead { margin-block-start: 1.4rem; color: var(--muted); max-inline-size: 33em; }
+.label {
+  display: block;
+  margin-block-end: 1.4rem;
+  font: 500 0.8125rem/1 var(--latin);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.label::before { content: "( "; }
+.label::after { content: " )"; }
 
-.site-header .in, .site-nav { display: flex; align-items: center; flex-wrap: wrap; }
-.site-header .in { justify-content: space-between; gap: 0.2rem 2.25rem; padding-block: 0.9rem; }
-.site-header { border-block-end: 1px solid var(--line); }
-.site-nav { gap: 0 1.6rem; }
-.site-nav a, .wordmark {
+/* header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgb(249 247 242 / 0.92);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid var(--line);
+}
+.site-header .in { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; flex-wrap: wrap; padding-block: 0.7rem; }
+.wordmark { display: inline-flex; align-items: center; min-block-size: 44px; font: 600 1.25rem/1 var(--latin); letter-spacing: 0.02em; text-decoration: none; }
+.site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.8rem; }
+.site-nav a { display: inline-flex; align-items: center; min-block-size: 44px; font-size: 0.9375rem; text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; }
+.pill {
   display: inline-flex;
   align-items: center;
-  min-block-size: 44px;
-  color: var(--ink);
-}
-.wordmark { font: 600 1.4rem/1.2 var(--latin); text-decoration: none; letter-spacing: -0.025em; }
-.site-nav a { font-size: 1rem; text-decoration: none; }
-.site-nav a:hover, .wordmark:hover { text-decoration: underline; }
-
-.hero {
-  position: relative;
-  background: var(--deep-navy);
-  color: #fff;
-}
-.hero-copy {
-  position: relative;
-  z-index: 1;
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
-}
-.hero h1 {
-  font-size: clamp(2.15rem, 1.1rem + 3.1vw, 3.6rem);
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  line-height: 1.28;
-}
-.hero .lead {
-  margin-block-start: 1.4rem;
-  max-inline-size: 29em;
-  color: inherit;
-}
-.keep-together { white-space: nowrap; }
-.contact-link {
-  display: inline-flex;
-  align-items: center;
+  gap: 0.7em;
   min-block-size: 48px;
-  margin-block-start: 1.6rem;
-  padding: 0.6rem 1.45rem;
-  border: 1px solid #fff;
-  background: var(--deep-navy);
+  padding: 0.55rem 1.6rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
   color: #fff;
   font-weight: 500;
   text-decoration: none;
+  transition: background 0.2s, color 0.2s;
 }
-.contact-link:hover { background: var(--straw); border-color: var(--straw); color: var(--deep-navy); text-decoration: underline; }
-.hero :focus-visible { outline-color: var(--straw); }
+.pill::after { content: "→"; font-family: var(--latin); }
+.pill:hover { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.site-header .pill { min-block-size: 44px; padding-inline: 1.3rem; font-size: 0.9375rem; }
 
+/* hero */
+.hero { padding-block: clamp(4rem, 9vw, 8rem) clamp(2.5rem, 5vw, 4rem); }
+.hero h1 {
+  font-size: clamp(2.3rem, 1.2rem + 3.6vw, 4.6rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+.hero-row { display: grid; gap: 1.6rem 4rem; align-items: end; }
+.hero .lead { margin: 0; max-inline-size: 30em; }
+.keep-together { white-space: nowrap; }
+.mark { background: linear-gradient(transparent 68%, var(--yellow) 68%, var(--yellow) 92%, transparent 92%); padding-inline: 0.05em; }
+.steps { border-block-start-color: var(--ink); }
+.career .investment-track::before { border-color: var(--red); }
+.tenure.investment-track span::before { border-color: var(--red); }
+.contact-card .pill:hover { background: var(--yellow); }
+.hero .pill { margin-block-start: 1.8rem; }
 .hero-photo {
-  position: relative;
-  aspect-ratio: 1.63;
+  width: min(100% - clamp(1.25rem, 4vw, 4rem), 88rem);
+  margin-inline: auto;
+  border-radius: var(--radius);
   overflow: hidden;
+  aspect-ratio: 2.2;
 }
 .hero-photo img {
-  position: absolute;
-  top: 50%;
-  left: 0;
   display: block;
-  inline-size: 184%;
-  block-size: auto;
-  transform: translateY(-58%);
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 55%;
 }
 
-.split { display: grid; align-items: start; gap: clamp(2rem, 4vw, 4.75rem); }
-#work { border-block-start: 1px solid var(--line); }
-.steps { position: relative; list-style: none; padding: 0 0 0 1.65rem; }
-.steps::before {
-  content: "";
-  position: absolute;
-  left: 0.25rem;
-  top: 0.68rem;
-  bottom: 0;
-  border-left: 1px solid var(--line);
-}
-.steps li { position: relative; }
-.steps li + li { margin-block-start: 1.7rem; }
-.steps li::before {
-  content: "";
-  position: absolute;
-  left: -1.65rem;
-  top: 0.62rem;
-  inline-size: 0.55rem;
-  block-size: 0.55rem;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.steps h3 { font-size: 1.15rem; margin-block-end: 0.25rem; }
-.steps p { max-inline-size: 33em; color: var(--muted); }
-
-.promise { background: var(--wash); }
-.promise-list {
+/* work */
+.head { display: grid; gap: 1.2rem 4rem; margin-block-end: clamp(2.5rem, 5vw, 4rem); }
+.steps {
   display: grid;
-  gap: 1.15rem;
-  padding: 0 0 0 clamp(1rem, 2.5vw, 1.9rem);
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  border-block-start: 1px solid var(--ink);
   list-style: none;
-  border-inline-start: 2px solid var(--accent);
-  font-size: clamp(1.1875rem, 0.95rem + 0.7vw, 1.5rem);
-  font-weight: 500;
-  line-height: 1.75;
+  padding: 0;
 }
-
-.tenures {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: clamp(1rem, 3vw, 2.3rem);
-  row-gap: 0.85rem;
-  margin-block-start: 1.65rem;
-}
-.tenure {
-  display: grid;
-  align-content: start;
-  gap: 0.35rem;
-  position: relative;
-  padding: 0.75rem 0 0 1.15rem;
-  border-block-start: 1px solid var(--line);
-  font-size: 1rem;
-}
-.tenure b { font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); line-height: 1.25; font-weight: 500; }
-.company-track::before, .investment-track::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  inline-size: 0.58rem;
-  block-size: 0.58rem;
-  border: 2px solid var(--accent);
-}
-.company-track::before { border-radius: 50%; background: var(--accent); }
-.tenure::before { inset-block-start: 1.3rem; }
-.career { list-style: none; padding: 0; }
-.career li {
-  position: relative;
-  padding: 0.85rem 0 0.85rem 1.4rem;
+.step {
+  padding: 1.6rem 1.6rem 2.2rem 0;
   border-block-end: 1px solid var(--line);
 }
-.career li:first-child { padding-block-start: 0; }
-.career li:last-child { border-bottom: 0; padding-block-end: 0; }
-.career li::before { inset-block-start: calc(0.85rem + 0.65em); }
-.career li:first-child::before { inset-block-start: 0.65em; }
-.career .investment-track strong { color: var(--accent); }
-.career .period, .career p { color: var(--muted); }
-.career .period { font-variant-numeric: tabular-nums; font-size: 1rem; white-space: nowrap; }
+.step .num { display: block; font: 500 0.875rem/1 var(--latin); letter-spacing: 0.1em; color: var(--red); }
+.step h3 { margin-block: 1.6rem 0.6rem; font-size: 1.2rem; }
+.step p { color: var(--muted); font-size: 0.975rem; }
 
-#company { border-block-start: 1px solid var(--line); }
-.company-data { display: grid; gap: 0.65rem; }
-.company-data div { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 0.55rem; }
-.company-data dd { color: var(--muted); }
-details { margin-block-start: 1.85rem; border-block: 1px solid var(--line); }
+/* promise */
+.promise { background: var(--night); color: #fff; }
+.promise .label { color: var(--yellow); }
+.promise-wrap { display: grid; gap: 2rem 4rem; }
+.promise-list { list-style: none; padding: 0; counter-reset: p; }
+.promise-list li {
+  counter-increment: p;
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  padding-block: 1.4rem;
+  border-block-end: 1px solid rgb(255 255 255 / 0.2);
+  font-size: clamp(1.15rem, 0.95rem + 0.6vw, 1.45rem);
+  line-height: 1.7;
+}
+.promise-list li:first-child { border-block-start: 1px solid rgb(255 255 255 / 0.2); }
+.promise-list li::before { content: counter(p, decimal-leading-zero); font: 500 0.875rem/2.6 var(--latin); color: var(--yellow); }
+
+/* founder */
+.founder-wrap { display: grid; gap: 3rem 4rem; align-items: start; }
+.tenures { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-block-start: 2rem; max-inline-size: 30rem; }
+.tenure span { white-space: nowrap; }
+.tenure {
+  display: grid;
+  gap: 0.2rem;
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.tenure b { font: 400 clamp(1.7rem, 1.2rem + 1vw, 2.2rem)/1.2 var(--latin); color: var(--ink); }
+.tenure b small { font-family: "Noto Sans JP", sans-serif; font-size: 0.55em; margin-inline-start: 0.1em; }
+.tenure span::before, .career li::before {
+  content: "";
+  display: inline-block;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-end: 0.5rem;
+  border: 1px solid var(--ink);
+  vertical-align: 0.12em;
+}
+.company-track span::before, .career .company-track::before { background: var(--ink); border-radius: 50%; }
+.career { list-style: none; padding: 0; border-block-start: 1px solid var(--ink); }
+.career li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1rem 1fr auto;
+  column-gap: 0.4rem;
+  padding-block: 1.05rem;
+  border-block-end: 1px solid var(--line);
+}
+.career li::before { margin: 0.75em 0 0; }
+.career li:last-child::before { border-color: transparent; }
+.career strong { grid-column: 2; }
+.career .period { grid-column: 3; grid-row: 1; font: 400 0.9375rem/1.9 var(--latin); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.career p { grid-column: 2 / 4; color: var(--muted); font-size: 0.95rem; }
+
+/* company */
+#company { padding-block-start: 0; }
+.company-card { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.8rem, 5vw, 4rem); display: grid; gap: 2rem 4rem; }
+.company-data { display: grid; }
+.company-data div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 0.8rem; padding-block: 0.95rem; border-block-end: 1px solid var(--line); }
+.company-data div:first-child { border-block-start: 1px solid var(--ink); }
+.company-data dt { color: var(--muted); font-size: 0.9375rem; }
+details { margin-block-start: 2rem; border: 1px solid var(--line); border-radius: 18px; padding-inline: 1.4rem; }
 summary {
   position: relative;
   display: flex;
   align-items: center;
-  min-block-size: 56px;
-  padding: 0.8rem 2.15rem 0.8rem 0;
+  min-block-size: 60px;
+  padding: 0.8rem 2.4rem 0.8rem 0;
   cursor: pointer;
   list-style: none;
-  color: var(--accent);
   line-height: 1.55;
 }
 summary::-webkit-details-marker { display: none; }
@@ -282,162 +289,140 @@ summary:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 summary::before, summary::after {
   content: "";
   position: absolute;
-  inset-inline-end: 0.35rem;
-  inset-block-start: calc(50% - 1px);
+  inset-inline-end: 0.2rem;
+  inset-block-start: calc(50% - 0.5px);
   inline-size: 0.9rem;
-  block-size: 2px;
+  block-size: 1px;
   background: currentColor;
 }
 summary::after { transform: rotate(90deg); }
 details[open] summary::after { transform: none; }
-.guideline-copy { max-inline-size: 44em; padding-block: 0.5rem 2rem; }
+.guideline-copy { max-inline-size: 44em; padding-block: 0.5rem 2rem; font-size: 0.95rem; color: #2b3448; }
 .guideline-copy > p + p { margin-block-start: 0.8rem; }
-.guideline-copy h3 { font-size: 1.2rem; margin-block-start: 1.9rem; }
-.guideline-copy h4 { font-size: 1.0625rem; margin-block-start: 1.25rem; }
+.guideline-copy h3 { font-size: 1.15rem; margin-block-start: 1.9rem; }
+.guideline-copy h4 { font-size: 1rem; margin-block-start: 1.25rem; }
 .guideline-copy ol, .guideline-copy ul { padding-inline-start: 1.45em; margin-block-start: 0.5rem; }
 .guideline-copy li + li { margin-block-start: 0.5rem; }
 
-.site-footer { background: var(--wash); padding-block: clamp(3rem, 6vw, 5.5rem) 1.5rem; }
-.contact-layout { align-items: center; }
-.contact-photo {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-}
-.mail {
-  display: inline-flex;
+/* contact */
+.site-footer { padding-block: 0 1.5rem; }
+.contact-card {
+  display: grid;
+  gap: 2.5rem 4rem;
   align-items: center;
-  min-block-size: 44px;
-  margin-block-start: 1rem;
-  font: 500 clamp(1.2rem, 0.85rem + 1.5vw, 2.2rem)/1.3 var(--latin);
+  padding: clamp(2rem, 6vw, 5rem);
+  border-radius: var(--radius);
+  background: var(--soft);
 }
+.contact-card .lead { color: var(--muted); }
+.contact-card .pill { margin-block-start: 2rem; font: 500 clamp(1rem, 0.85rem + 0.6vw, 1.25rem)/1.3 var(--latin); letter-spacing: 0.02em; }
+.contact-photo { display: block; inline-size: 100%; block-size: auto; border-radius: 20px; }
 .footer-base {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem 2.2rem;
+  margin-block-start: 2.5rem;
+  padding-block-start: 0.8rem;
   border-block-start: 1px solid var(--line);
-  margin-block-start: clamp(2rem, 5vw, 4rem);
-  padding-block-start: 0.7rem;
 }
-.footer-base small { font-size: 1rem; color: var(--muted); }
+.footer-base .site-nav { gap: 0 1.5rem; }
+.footer-base small { font: 400 0.875rem/1 var(--latin); color: var(--muted); }
 
 @media (min-width: 48rem) {
-  .split { grid-template-columns: minmax(0, 6fr) minmax(0, 8fr); }
-  .contact-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-}
-@media (min-width: 960px) {
-  body { font-size: 1.125rem; }
-  h2 { font-size: clamp(2rem, 1.25rem + 1.65vw, 2.75rem); }
-  #work .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .promise-list { font-size: clamp(1.35rem, 1rem + 0.625vw, 1.6rem); }
-  .hero {
-    display: grid;
-    align-items: center;
-    min-block-size: clamp(37rem, 53.125vw, 45rem);
-  }
-  .hero-copy {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: clamp(1rem, 2vw, 2rem);
-  }
-  .hero-copy > div { grid-column: 2; }
-  .hero h1 { font-size: clamp(3rem, 5.25vw, 4.4rem); }
-  .hero-photo {
-    position: absolute;
-    inset: 0;
-    aspect-ratio: auto;
-  }
-  .hero-photo img {
-    inset: 0;
-    inline-size: 100%;
-    block-size: 100%;
-    object-fit: cover;
-    object-position: center 60%;
-    transform: none;
-  }
-  .hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    /* The full text column starts inside the region with at least 72% navy. */
-    background: linear-gradient(90deg, transparent 6%, rgb(16 38 58 / 0.05) 16%, rgb(16 38 58 / 0.19) 25%, rgb(16 38 58 / 0.4) 34%, rgb(16 38 58 / 0.6) 42%, rgb(16 38 58 / 0.72) 50%, rgb(16 38 58 / 0.8) 66%, rgb(16 38 58 / 0.84) 100%);
-  }
+  .hero-row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .head, .promise-wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; }
+  .promise-wrap { align-items: start; }
+  .founder-wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .company-card { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+  .contact-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 @media (max-width: 47.99rem) {
+  .site-header .site-nav { order: 3; width: 100%; gap: 0 1.1rem; }
+  .site-header .in { padding-block: 0.4rem 0.2rem; }
+  .hero-photo { aspect-ratio: 1.4; }
+  .contact-card { padding: 2rem 1.3rem 1.3rem; }
+  .contact-card .pill { white-space: nowrap; font-size: 1rem; padding-inline: 1.2rem; gap: 0.5em; }
   .lead, .hero p, #contact p { word-break: normal; text-wrap: wrap; }
-  .site-header .in { padding-block: 0.45rem 0.25rem; }
-  .site-header .site-nav { width: 100%; gap: 0 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .pill { transition: none; }
 }
+.tenure { border-top: 3px solid var(--yellow); }
 </style>
 </head>
 <body>
-<header class="site-header"><div class="in"><a class="wordmark" href="#top">REBOOT Partners</a><nav class="site-nav" aria-label="ページ内"><a href="#work">支援の内容</a><a href="#founder">代表</a><a href="#company">会社概要</a><a href="#contact">連絡先</a></nav></div></header>
+<header class="site-header"><div class="in"><a class="wordmark" href="#top">REBOOT Partners</a><nav class="site-nav" aria-label="ページ内"><a href="#work">支援の内容</a><a href="#founder">代表</a><a href="#company">会社概要</a></nav><a class="pill" href="#contact">連絡先</a></div></header>
 <main id="top" tabindex="-1">
-<div class="hero">
-<div class="in hero-copy"><div>
-<h1>会社を売る側に、<br>専属の味方を。</h1>
+<div class="hero"><div class="in">
+<span class="label">Sell-side M&amp;A Advisory</span>
+<div class="hero-row">
+<h1>会社を売る側に、<br><span class="mark">専属の味方を。</span></h1>
+<div>
 <p class="lead">REBOOT Partnersは、会社や事業の売却を考える経営者につく<span class="keep-together">M&amp;Aアドバイザー</span>です。売り手と買い手の両方から手数料を受け取る仲介はせず、売り手の側に立って準備から契約までを進めます。</p>
-<a class="contact-link" href="#contact">連絡先を見る</a>
-</div></div>
+<a class="pill" href="#contact">連絡先を見る</a>
+</div></div></div></div>
 <div class="hero-photo">
-  <img src="hero-1400.webp" srcset="hero-1400.webp 1400w, hero-2400.webp 2400w"
-       sizes="(min-width: 960px) 100vw, 184vw" width="1400" height="934"
-       fetchpriority="high" loading="eager" alt="湖と山に向かって並ぶ二脚の木の椅子">
-</div>
+  <img src="hills-1400.webp" srcset="hills-1400.webp 1400w, hills-2400.webp 2400w"
+       sizes="(min-width: 1400px) 88rem, 100vw" width="1400" height="1051"
+       fetchpriority="high" loading="eager" alt="夕日に照らされた丘と谷">
 </div>
 
-<section id="work"><div class="in split"><div><h2>売ると決める前の準備から、契約と入金まで</h2>
+<section id="work"><div class="in">
+<span class="label">Service</span>
+<div class="head"><h2>売ると決める前の準備から、契約と入金まで</h2>
 <p class="lead">資料づくりと分析にはAIを使い、判断と責任は代表の上原が持ちます。税務・法務・労務は、必要に応じて外部の専門家と進めます。</p></div>
 <ol class="steps" role="list">
-<li><h3>売却の準備</h3><p>会社名を伏せた概要書（ノンネーム）と、詳しい説明資料（IM）を作ります。</p></li>
-<li><h3>価格の見立て</h3><p>EV/EBITDA法、DCF法、類似企業との比較から、会社に合う方法で価格の幅を出します。</p></li>
-<li><h3>買い手探し</h3><p>候補を挙げて優先順位をつけ、声をかける順番と伝え方を決めます。</p></li>
-<li><h3>買い手の調査への対応</h3><p>デューデリジェンス（DD）で求められる資料をそろえ、質問への答えを一緒に準備します。</p></li>
-<li><h3>条件交渉と契約</h3><p>価格と契約条件の交渉を支え、最終契約から譲渡代金の入金確認まで付き添います。</p></li>
+<li class="step"><span class="num">01</span><h3>売却の準備</h3><p>会社名を伏せた概要書（ノンネーム）と、詳しい説明資料（IM）を作ります。</p></li>
+<li class="step"><span class="num">02</span><h3>価格の見立て</h3><p>EV/EBITDA法、DCF法、類似企業との比較から、会社に合う方法で価格の幅を出します。</p></li>
+<li class="step"><span class="num">03</span><h3>買い手探し</h3><p>候補を挙げて優先順位をつけ、声をかける順番と伝え方を決めます。</p></li>
+<li class="step"><span class="num">04</span><h3>買い手の調査への対応</h3><p>デューデリジェンス（DD）で求められる資料をそろえ、質問への答えを一緒に準備します。</p></li>
+<li class="step"><span class="num">05</span><h3>条件交渉と契約</h3><p>価格と契約条件の交渉を支え、最終契約から譲渡代金の入金確認まで付き添います。</p></li>
 </ol></div></section>
 
-<section class="promise"><div class="in split"><h2>売り手との約束</h2><ul class="promise-list" role="list">
+<section class="promise"><div class="in">
+<span class="label">Promise</span>
+<div class="promise-wrap"><h2>売り手との約束</h2><ul class="promise-list" role="list">
 <li>同じ案件で、買い手から手数料を受け取りません。</li>
 <li>候補先に社名を明かすのは、一社ごとに同意をいただいてからです。</li>
 <li>手数料と業務の内容は、契約の前に書面で説明します。</li>
-</ul></div></section>
+</ul></div></div></section>
 
-<section id="founder"><div class="in split"><div><h2>投資と事業、両方を経験した代表</h2>
+<section id="founder"><div class="in">
+<span class="label">Founder</span>
+<div class="founder-wrap"><div><h2>投資と事業、両方を経験した代表</h2>
 <p class="lead"><strong>上原 健嗣</strong>（うえはら けんじ）<br>REBOOT Partners株式会社 代表取締役。慶應義塾大学総合政策学部卒。リクルートで新規事業の責任者を務めたあと、ベンチャーキャピタルとDeNAで投資・M&amp;Aに携わりました。</p>
-<div class="tenures"><div class="tenure company-track"><b>約13年</b><span id="company-track-label">事業会社</span></div><div class="tenure investment-track"><b>約12年</b><span id="investment-track-label">ベンチャーキャピタル</span></div></div></div>
+<div class="tenures"><div class="tenure company-track"><b><small>約</small>13<small>年</small></b><span id="company-track-label">事業会社</span></div><div class="tenure investment-track"><b><small>約</small>12<small>年</small></b><span id="investment-track-label">ベンチャーキャピタル</span></div></div></div>
 <ol class="career" role="list">
-<li class="company-track" aria-describedby="company-track-label"><strong>翔泳社・新建築社</strong><span class="period">　1998〜2003年</span><p>出版の営業・編集</p></li>
-<li class="company-track" aria-describedby="company-track-label"><strong>NHN Japan（現LINE）</strong><span class="period">　2003〜2005年</span><p>オンラインゲーム事業の立ち上げ・運営</p></li>
-<li class="company-track" aria-describedby="company-track-label"><strong>リクルート</strong><span class="period">　2006〜2013年</span><p>新規事業開発、複数プロジェクトの事業責任者</p></li>
-<li class="investment-track" aria-describedby="investment-track-label"><strong>グローバル・ブレイン</strong><span class="period">　2013〜2016年</span><p>ベンチャーキャピタルで投資・DD・投資先の支援</p></li>
-<li class="company-track" aria-describedby="company-track-label"><strong>DeNA</strong><span class="period">　2017〜2018年</span><p>経営企画でM&amp;A・事業投資・事業開発</p></li>
-<li class="investment-track" aria-describedby="investment-track-label"><strong>DGベンチャーズ</strong><span class="period">　2019〜2026年</span><p>デジタルガレージグループで投資・M&amp;A</p></li>
-<li><strong>REBOOT Partners</strong><span class="period">　2026年〜</span><p>創業、代表取締役</p></li>
-</ol></div></section>
+<li class="company-track" aria-describedby="company-track-label"><strong>翔泳社・新建築社</strong><span class="period">1998–2003</span><p>出版の営業・編集</p></li>
+<li class="company-track" aria-describedby="company-track-label"><strong>NHN Japan（現LINE）</strong><span class="period">2003–2005</span><p>オンラインゲーム事業の立ち上げ・運営</p></li>
+<li class="company-track" aria-describedby="company-track-label"><strong>リクルート</strong><span class="period">2006–2013</span><p>新規事業開発、複数プロジェクトの事業責任者</p></li>
+<li class="investment-track" aria-describedby="investment-track-label"><strong>グローバル・ブレイン</strong><span class="period">2013–2016</span><p>ベンチャーキャピタルで投資・DD・投資先の支援</p></li>
+<li class="company-track" aria-describedby="company-track-label"><strong>DeNA</strong><span class="period">2017–2018</span><p>経営企画でM&amp;A・事業投資・事業開発</p></li>
+<li class="investment-track" aria-describedby="investment-track-label"><strong>DGベンチャーズ</strong><span class="period">2019–2026</span><p>デジタルガレージグループで投資・M&amp;A</p></li>
+<li><strong>REBOOT Partners</strong><span class="period">2026–</span><p>創業、代表取締役</p></li>
+</ol></div></div></section>
 
-<section id="company"><div class="in split"><h2>会社概要</h2><div><dl class="company-data">
+<section id="company"><div class="in"><div class="company-card"><div><span class="label">Company</span><h2>会社概要</h2></div><div><dl class="company-data">
 <div><dt>会社名</dt><dd>REBOOT Partners株式会社</dd></div>
 <div><dt>代表者</dt><dd>代表取締役　上原 健嗣</dd></div>
 <div><dt>創業</dt><dd>2026年2月（2024年7月に設立した法人の商号を変更）</dd></div>
 <div><dt>所在地</dt><dd>神奈川県川崎市</dd></div>
 <div><dt>事業内容</dt><dd>M&amp;Aアドバイザリー（売り手側）</dd></div></dl>
-<details id="guideline"><summary>中小M&amp;Aガイドライン（第3版）遵守の宣言</summary><div class="guideline-copy"><p>REBOOT Partners株式会社は、中小企業庁が定めた「中小M&amp;Aガイドライン（第3版）」（令和6年8月）を遵守していることを、ここに宣言いたします。</p><p>REBOOT Partners株式会社は、中小M&amp;Aガイドラインを遵守し、下記の取組・対応を実施しております。</p><h3>支援の質の確保・向上に向けた取組</h3><ol><li>依頼者との契約に基づく義務を履行します。<ul><li>善良な管理者の注意（善管注意義務）をもって仲介業務・FA業務を行います。</li><li>依頼者の利益を犠牲にして自己又は第三者の利益を図りません。</li><li>（仲介者の場合）いずれの依頼者に対しても公平・公正であり、いずれか一方の利益の優先やいずれか一方の利益を不当に害するような対応をしません。</li></ul></li><li>契約上の義務を負うかにかかわらず、職業倫理として、依頼者の意思を尊重し、利益を実現するための対応を行います。</li><li>代表者は、支援の質の確保・向上のため、①知識・能力向上、②適正な業務遂行を図ることが不可欠であることを認識しており、当該取組が重要である旨のメッセージを社内外に発信しています。また、発信したメッセージと整合的な取組を実施します。</li><li>知識・能力の向上のため実効性のある取組を実施しています。</li><li>支援業務を行う役員や従業員における適正な業務を確保するための取組を実施しています。</li><li>業務の一部を第三者に委託する場合、外部委託先における業務の適正な遂行を確保するための取組を実施しています。</li></ol><h3>M&amp;Aプロセスにおける具体的な行動指針</h3><h4>意思決定</h4><ol><li>専門的な知見に基づき、依頼者に対して実践的な提案を行い、依頼者のM&amp;Aの意思決定を支援します。その際、以下の点に留意します。<ul><li>想定される重要なメリット・デメリットを知り得る限り、相談者に対して明示的に説明します。</li><li>仲介契約・FA契約締結前における相談者の企業情報の取扱いについても、善良な管理者の注意義務（善管注意義務）を負っていることを自覚し、適切に取扱います。</li></ul></li><li>仲介契約・FA契約締結に向けて行う広告・営業については、以下の規律を遵守した上で、適切に実施します。<ul><li>広告・営業先からM&amp;Aの実施意向がない旨等の停止意思を表示された場合には、ただちに広告・営業を停止します。</li><li>停止意思の表示があった場合については、その内容を組織的に記録し、共有します。</li><li>当社の名称、勧誘を行う者の氏名、勧誘目的を告げずに行う広告・営業は行いません。</li><li>即時の判断を迫る広告・営業は行いません。</li><li>虚偽若しくは事実に相違する又は誤認を招くような広告・営業は行いません。</li></ul></li></ol><h4>仲介契約・FA契約の締結</h4><ol><li>業務形態の実態に合致した仲介契約あるいはFA契約を締結します。</li><li>契約締結前に、依頼者に対し重要な事項を記載した書面を交付する等して、明確な説明を行い、依頼者の納得を得ます。</li><li>手数料に関する事項を明確に説明するとともに、当該手数料を対価として自らが提供する業務の内容を説明します。</li><li>契約締結について適切に判断するために、依頼者に対し、十分な検討時間を与えます。</li></ol><h4>バリュエーション（企業価値評価・事業評価）</h4><ol><li>バリュエーションの実施に当たっては、評価の手法や前提条件等を依頼者に事前に説明し、評価の手法や価格帯についても依頼者の納得を得ます。</li></ol><h4>譲り受け側の選定（マッチング）</h4><ol><li>ネームクリアは、譲り渡し側からの同意を取得し、候補先との秘密保持契約を締結した上で、実施します。</li><li>譲り渡し側からの同意については、開示先となる候補先ごとに個別に同意を取得します。</li><li>秘密保持契約締結前の段階で、譲り渡し側に関する詳細な情報が外部に流出・漏えいしないよう注意します。</li></ol><h4>交渉</h4><ol><li>慣れない依頼者にも中小M&amp;Aの全体像や今後の流れを可能な限り分かりやすく説明すること等により、寄り添う形で交渉をサポートします。</li></ol><h4>デュー・ディリジェンス（DD）</h4><ol><li>デュー・ディリジェンス（DD）の実施に当たっては、譲り渡し側に対し譲り受け側が要求する資料の準備を促し、サポートします。</li></ol><h4>最終契約の交渉・締結</h4><ol><li>最終契約の締結までの期間において、譲り渡し側・譲り受け側の双方が可能な限り納得し、かつM&amp;A成立後にトラブルが発生するリスクを低減した形で最終契約が締結されるように支援します。</li><li>最終契約後・クロージング後に当事者間での争いに発展する可能性があるリスクについて、最終契約の締結までの調整の実施や依頼者への説明を行います。</li><li>最終契約の締結に当たっては、契約内容に漏れがないよう依頼者に対して再度の確認を促します。</li></ol><h4>クロージング</h4><ol><li>クロージングに向けた具体的な段取りを整えた上で、当日には譲り受け側から譲渡対価が確実に入金されたことを確認します。</li></ol><h3>不適切な譲り受け側の排除に向けた取組</h3><ol><li>譲り受け側が、最終契約を履行し、対象事業を引き継ぐ意思・能力を有しているか確認する観点から調査を実施します。</li><li>依頼者となる譲り渡し側に対しては、仲介契約・FA契約締結前に、譲り受け側の調査の概要について説明します。</li><li>譲り受け側の財務状況及び事業実態の確認、反社会的勢力への該当性等のコンプライアンス面での確認を適切に実施します。</li></ol><h3>契約条項に関する留意点</h3><h4>専任条項</h4><ul><li>対象範囲を可能な限り限定し、セカンド・オピニオンを許容します。</li><li>契約期間を最長でも6ヶ月〜1年以内を目安として定めます。</li><li>依頼者が任意の時点で中途解約できることを明記します。</li></ul><h4>直接交渉の制限</h4><ul><li>制限される候補先は、当社が関与・接触し、紹介した候補先のみに限定します。</li><li>有効期間は、仲介契約・FA契約が終了するまでに限定します。</li></ul><h4>テール条項</h4><ul><li>テール期間は最長でも2年〜3年以内を目安とします。</li><li>対象は、少なくともネームクリアが行われ、譲り渡し側に対して紹介された譲り受け側に限定します。</li></ul><h3>苦情相談窓口</h3><ul><li>窓口の設置：当社の業務に関する苦情や相談がある場合は、以下の窓口にて受け付けます。窓口：REBOOT Partners株式会社 お問い合わせ窓口／Email：kenji@reboot-partners.jp</li><li>外部窓口の周知：自社で解決が困難な場合は、中小企業庁の「情報提供受付窓口」等の外部機関があることを教示します。</li></ul></div></details></div></div></section>
+<details id="guideline"><summary>中小M&amp;Aガイドライン（第3版）遵守の宣言</summary><div class="guideline-copy"><p>REBOOT Partners株式会社は、中小企業庁が定めた「中小M&amp;Aガイドライン（第3版）」（令和6年8月）を遵守していることを、ここに宣言いたします。</p><p>REBOOT Partners株式会社は、中小M&amp;Aガイドラインを遵守し、下記の取組・対応を実施しております。</p><h3>支援の質の確保・向上に向けた取組</h3><ol><li>依頼者との契約に基づく義務を履行します。<ul><li>善良な管理者の注意（善管注意義務）をもって仲介業務・FA業務を行います。</li><li>依頼者の利益を犠牲にして自己又は第三者の利益を図りません。</li><li>（仲介者の場合）いずれの依頼者に対しても公平・公正であり、いずれか一方の利益の優先やいずれか一方の利益を不当に害するような対応をしません。</li></ul></li><li>契約上の義務を負うかにかかわらず、職業倫理として、依頼者の意思を尊重し、利益を実現するための対応を行います。</li><li>代表者は、支援の質の確保・向上のため、①知識・能力向上、②適正な業務遂行を図ることが不可欠であることを認識しており、当該取組が重要である旨のメッセージを社内外に発信しています。また、発信したメッセージと整合的な取組を実施します。</li><li>知識・能力の向上のため実効性のある取組を実施しています。</li><li>支援業務を行う役員や従業員における適正な業務を確保するための取組を実施しています。</li><li>業務の一部を第三者に委託する場合、外部委託先における業務の適正な遂行を確保するための取組を実施しています。</li></ol><h3>M&amp;Aプロセスにおける具体的な行動指針</h3><h4>意思決定</h4><ol><li>専門的な知見に基づき、依頼者に対して実践的な提案を行い、依頼者のM&amp;Aの意思決定を支援します。その際、以下の点に留意します。<ul><li>想定される重要なメリット・デメリットを知り得る限り、相談者に対して明示的に説明します。</li><li>仲介契約・FA契約締結前における相談者の企業情報の取扱いについても、善良な管理者の注意義務（善管注意義務）を負っていることを自覚し、適切に取扱います。</li></ul></li><li>仲介契約・FA契約締結に向けて行う広告・営業については、以下の規律を遵守した上で、適切に実施します。<ul><li>広告・営業先からM&amp;Aの実施意向がない旨等の停止意思を表示された場合には、ただちに広告・営業を停止します。</li><li>停止意思の表示があった場合については、その内容を組織的に記録し、共有します。</li><li>当社の名称、勧誘を行う者の氏名、勧誘目的を告げずに行う広告・営業は行いません。</li><li>即時の判断を迫る広告・営業は行いません。</li><li>虚偽若しくは事実に相違する又は誤認を招くような広告・営業は行いません。</li></ul></li></ol><h4>仲介契約・FA契約の締結</h4><ol><li>業務形態の実態に合致した仲介契約あるいはFA契約を締結します。</li><li>契約締結前に、依頼者に対し重要な事項を記載した書面を交付する等して、明確な説明を行い、依頼者の納得を得ます。</li><li>手数料に関する事項を明確に説明するとともに、当該手数料を対価として自らが提供する業務の内容を説明します。</li><li>契約締結について適切に判断するために、依頼者に対し、十分な検討時間を与えます。</li></ol><h4>バリュエーション（企業価値評価・事業評価）</h4><ol><li>バリュエーションの実施に当たっては、評価の手法や前提条件等を依頼者に事前に説明し、評価の手法や価格帯についても依頼者の納得を得ます。</li></ol><h4>譲り受け側の選定（マッチング）</h4><ol><li>ネームクリアは、譲り渡し側からの同意を取得し、候補先との秘密保持契約を締結した上で、実施します。</li><li>譲り渡し側からの同意については、開示先となる候補先ごとに個別に同意を取得します。</li><li>秘密保持契約締結前の段階で、譲り渡し側に関する詳細な情報が外部に流出・漏えいしないよう注意します。</li></ol><h4>交渉</h4><ol><li>慣れない依頼者にも中小M&amp;Aの全体像や今後の流れを可能な限り分かりやすく説明すること等により、寄り添う形で交渉をサポートします。</li></ol><h4>デュー・ディリジェンス（DD）</h4><ol><li>デュー・ディリジェンス（DD）の実施に当たっては、譲り渡し側に対し譲り受け側が要求する資料の準備を促し、サポートします。</li></ol><h4>最終契約の交渉・締結</h4><ol><li>最終契約の締結までの期間において、譲り渡し側・譲り受け側の双方が可能な限り納得し、かつM&amp;A成立後にトラブルが発生するリスクを低減した形で最終契約が締結されるように支援します。</li><li>最終契約後・クロージング後に当事者間での争いに発展する可能性があるリスクについて、最終契約の締結までの調整の実施や依頼者への説明を行います。</li><li>最終契約の締結に当たっては、契約内容に漏れがないよう依頼者に対して再度の確認を促します。</li></ol><h4>クロージング</h4><ol><li>クロージングに向けた具体的な段取りを整えた上で、当日には譲り受け側から譲渡対価が確実に入金されたことを確認します。</li></ol><h3>不適切な譲り受け側の排除に向けた取組</h3><ol><li>譲り受け側が、最終契約を履行し、対象事業を引き継ぐ意思・能力を有しているか確認する観点から調査を実施します。</li><li>依頼者となる譲り渡し側に対しては、仲介契約・FA契約締結前に、譲り受け側の調査の概要について説明します。</li><li>譲り受け側の財務状況及び事業実態の確認、反社会的勢力への該当性等のコンプライアンス面での確認を適切に実施します。</li></ol><h3>契約条項に関する留意点</h3><h4>専任条項</h4><ul><li>対象範囲を可能な限り限定し、セカンド・オピニオンを許容します。</li><li>契約期間を最長でも6ヶ月〜1年以内を目安として定めます。</li><li>依頼者が任意の時点で中途解約できることを明記します。</li></ul><h4>直接交渉の制限</h4><ul><li>制限される候補先は、当社が関与・接触し、紹介した候補先のみに限定します。</li><li>有効期間は、仲介契約・FA契約が終了するまでに限定します。</li></ul><h4>テール条項</h4><ul><li>テール期間は最長でも2年〜3年以内を目安とします。</li><li>対象は、少なくともネームクリアが行われ、譲り渡し側に対して紹介された譲り受け側に限定します。</li></ul><h3>苦情相談窓口</h3><ul><li>窓口の設置：当社の業務に関する苦情や相談がある場合は、以下の窓口にて受け付けます。窓口：REBOOT Partners株式会社 お問い合わせ窓口／Email：kenji@reboot-partners.jp</li><li>外部窓口の周知：自社で解決が困難な場合は、中小企業庁の「情報提供受付窓口」等の外部機関があることを教示します。</li></ul></div></details></div></div></div></section>
 </main>
-<footer class="site-footer" id="contact"><div class="in"><div class="split contact-layout"><div><h2>ご相談・お問い合わせ</h2><p class="lead">はじめての方のご相談もお受けしています。売却をまだ決めていない段階でもかまいません。最初のメールには、会社名や詳しい数字を書かなくて大丈夫です。</p>
-<a class="mail" href="mailto:kenji@reboot-partners.jp">kenji@reboot-partners.jp</a>
+<footer class="site-footer" id="contact"><div class="in"><div class="contact-card"><div><span class="label">Contact</span><h2>ご相談・お問い合わせ</h2><p class="lead">はじめての方のご相談もお受けしています。売却をまだ決めていない段階でもかまいません。最初のメールには、会社名や詳しい数字を書かなくて大丈夫です。</p>
+<a class="pill" href="mailto:kenji@reboot-partners.jp">kenji@reboot-partners.jp</a>
 </div>
-<img class="contact-photo" src="room-800.webp" srcset="room-800.webp 800w, room-1600.webp 1600w"
-     sizes="(min-width: 1400px) 554px, (min-width: 768px) 42.5vw, 89vw"
-     width="800" height="537" loading="lazy" alt="日が差す部屋の椅子と丸いテーブル">
+<img class="contact-photo" src="lounge-800.webp" srcset="lounge-800.webp 800w, lounge-1600.webp 1600w"
+     sizes="(min-width: 1400px) 520px, (min-width: 768px) 38vw, 85vw"
+     width="800" height="533" loading="lazy" alt="観葉植物のある明るいラウンジ">
 </div>
 <div class="footer-base"><nav class="site-nav" aria-label="外部リンク"><a href="https://note.com/reboot_partners">note</a><a href="https://www.linkedin.com/in/kenji-uehara-135a01156/">LinkedIn</a><a href="https://x.com/uepon">X</a><a href="https://www.facebook.com/kenji.uehara"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="margin-right:.4em;flex:none"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</a><a href="#guideline" id="gl">ガイドライン遵守の宣言</a></nav>
-<small>© 2026 REBOOT Partners株式会社</small></div></div></footer>
+<small>© 2026 REBOOT Partners株式会社</small></div>
+</div></footer>
 <script>
   const guideline = document.getElementById('guideline');
   const openGuideline = () => {
