@@ -14,8 +14,8 @@
   *, *::before, *::after { box-sizing: border-box; }
   body {
     margin: 0;
-    background: #fafbfc;
-    color: #13283b;
+    background: #f9f7f2;
+    color: #0d2350;
     font: 400 1.0625rem/1.9 "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
     line-break: strict;
     overflow-wrap: anywhere;
@@ -24,8 +24,10 @@
     width: min(100% - clamp(2.5rem, 11vw, 11rem), 46rem);
     margin: clamp(3rem, 12vh, 8rem) auto;
     padding: clamp(1.5rem, 6vw, 4rem);
-    background: #eaf0f5;
-    border-block-start: 3px solid #264d6b;
+    background: #fff;
+    border: 1px solid #dcdcd6;
+    border-top: 3px solid #f2c230;
+    border-radius: 28px;
   }
   h1 {
     margin: 0 0 0.65rem;
@@ -34,17 +36,23 @@
     line-height: 1.42;
     word-break: auto-phrase;
   }
-  p { margin: 0; text-wrap: pretty; }
+  p { margin: 0; text-wrap: pretty; color: #4c566b; }
   @media (min-width: 960px) { body { font-size: 1.125rem; } }
   a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    margin-top: 0.85rem;
-    color: #264d6b;
-    text-underline-offset: 0.28em;
+    margin-top: 1.4rem;
+    padding: 0.55rem 1.5rem;
+    border-radius: 999px;
+    background: #0d2350;
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
   }
-  a:focus-visible { outline: 2px solid #264d6b; outline-offset: 4px; }
+  a::after { content: " →"; margin-left: 0.5em; }
+  a:hover { background: #f2c230; color: #0d2350; }
+  a:focus-visible { outline: 2px solid #0d2350; outline-offset: 4px; }
 </style>
 </head>
 <body>
